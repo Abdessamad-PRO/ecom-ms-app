@@ -13,9 +13,9 @@ public class Bill {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Date billingDate;
-    private long customerId;
+    private Long customerId;
     @OneToMany(mappedBy = "bill")
     private List<ProductItem> productItems = new ArrayList<>();
     @Transient private Customer customer;
-    //transient permet de dire à jpa d'ignorer cet claase il n'est pas une entité
+    //transient permet de dire à jpa d'ignorer cet classe il n'est pas une entité
 }

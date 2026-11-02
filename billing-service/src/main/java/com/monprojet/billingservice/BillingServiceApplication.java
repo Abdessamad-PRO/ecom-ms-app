@@ -39,7 +39,7 @@ public class BillingServiceApplication {
             customers.forEach(customer -> {
                 Bill bill = Bill.builder()
                         .billingDate(new Date())
-//                        .customerId(customer.getId())
+                        .customerId(customer.getId())
                         .build();
                 billRepository.save(bill);
                 products.forEach(product -> {
