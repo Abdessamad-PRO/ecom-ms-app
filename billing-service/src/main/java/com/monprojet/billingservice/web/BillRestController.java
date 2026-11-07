@@ -25,7 +25,7 @@ public class BillRestController {
     private InventoryServiceRestClient inventoryServiceRestClient;
 
     @GetMapping(path = "/bills/{id}")
-    public Bill getBill(@PathVariable Long id){
+    public Bill getBill(@PathVariable("id") Long id){
         Bill bill = billRepository.findById(id).get();
         bill.setCustomer(customerServiceRestClient.findCustomerById(bill.getCustomerId()));
         bill.getProductItems().forEach(productItem -> {

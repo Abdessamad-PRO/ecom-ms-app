@@ -37,12 +37,14 @@ public class BillingServiceApplication {
             Collection<Product> products = productRestClient.getAllProducts().getContent();
 
             customers.forEach(customer -> {
+                System.out.println(">>> customer.getId() = " + customer.getId());
                 Bill bill = Bill.builder()
                         .billingDate(new Date())
                         .customerId(customer.getId())
                         .build();
                 billRepository.save(bill);
                 products.forEach(product -> {
+                    System.out.println(">>> customer.getId() = " + customer.getId());
                     ProductItem productItem = ProductItem.builder()
                             .bill(bill)
                             .productId(product.getId())

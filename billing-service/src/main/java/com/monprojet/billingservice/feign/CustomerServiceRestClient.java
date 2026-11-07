@@ -12,11 +12,21 @@ import org.springframework.web.bind.annotation.PathVariable;
 public interface CustomerServiceRestClient {
     @GetMapping("/customers/{id}")
     @CircuitBreaker(name="customer-service", fallbackMethod = "getDefaultCustomer")
-    Customer findCustomerById(@PathVariable Long id);
+    Customer findCustomerById(@PathVariable("id") Long id);
 
     @GetMapping("/customers")
+    @CircuitBreaker(name = "customer-service", fallbackMethod = "getDefaultCustomers")
     PagedModel<Customer> getAllCustomers();
+
+    default PagedModel<Customer> getDefaultCustomers(Exception exception) {
+        exception.printStackTrace();
+        // Construire un PagedModel vide (HATEOAS)
+        PagedModel.PageMetadata metadata = new PagedModel.PageMetadata(0, 0, 0);
+        return PagedModel.empty(metadata);
+    }
+
     default Customer getDefaultCustomer(Long id, Exception exception){
+        exception.printStackTrace();
         Customer customer = new Customer();
         customer.setId(id);
         customer.setName("default customer name");
