@@ -15,14 +15,14 @@ public interface InventoryServiceRestClient {
     @CircuitBreaker(name="inv-service",fallbackMethod = "getDefaultProduct")
     Product getProductById(@PathVariable("id") String id);
 
-    // dans Product.java
-    public static Product defaultProduct(String id) {
-        Product p = new Product();
-        p.setId(id);
-        p.setName("default product name");
-        p.setPrice(0.0);
-        p.setQuantity(0);
-        return p;
+    default Product getDefaultProduct(String id, Exception e) {
+        e.printStackTrace();
+        Product product = new Product();
+        product.setId(id);
+        product.setName("default product name");
+        product.setPrice(0.0);
+        product.setQuantity(0);
+        return product;
     }
 
     @GetMapping("/products")
